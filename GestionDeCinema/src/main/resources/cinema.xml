@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cinema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="cinema.xsd"
+        nom="CinéSfax" ville="Sfax">
+
+    <!-- ===================== SALLES ===================== -->
+    <salles>
+        <salle id="S1" capacite="180" type="Standard"/>
+        <salle id="S2" capacite="120" type="3D"/>
+        <salle id="S3" capacite="250" type="IMAX"/>
+    </salles>
+
+    <!-- ===================== FILMS ===================== -->
+    <films>
+        <film id="F1" genre="Science-fiction" enAffiche="true">
+            <titre>Inception</titre>
+            <realisateur>Christopher Nolan</realisateur>
+            <annee>2010</annee>
+            <duree>148</duree>
+            <langue>Anglais</langue>
+            <note>8.8</note>
+            <acteurs>
+                <acteur>Leonardo DiCaprio</acteur>
+                <acteur>Joseph Gordon-Levitt</acteur>
+                <acteur>Elliot Page</acteur>
+            </acteurs>
+        </film>
+
+        <film id="F2" genre="Drame" enAffiche="true">
+            <titre>Les Silences du palais</titre>
+            <realisateur>Moufida Tlatli</realisateur>
+            <annee>1994</annee>
+            <duree>127</duree>
+            <langue>Arabe</langue>
+            <note>7.4</note>
+            <acteurs>
+                <acteur>Hend Sabri</acteur>
+                <acteur>Amel Hedhili</acteur>
+            </acteurs>
+        </film>
+
+        <film id="F3" genre="Science-fiction" enAffiche="true">
+            <titre>Interstellar</titre>
+            <realisateur>Christopher Nolan</realisateur>
+            <annee>2014</annee>
+            <duree>169</duree>
+            <langue>Anglais</langue>
+            <note>8.7</note>
+            <acteurs>
+                <acteur>Matthew McConaughey</acteur>
+                <acteur>Anne Hathaway</acteur>
+            </acteurs>
+        </film>
+
+        <film id="F4" genre="Animation" enAffiche="false">
+            <titre>Le Roi Lion</titre>
+            <realisateur>Roger Allers</realisateur>
+            <annee>1994</annee>
+            <duree>88</duree>
+            <langue>Français</langue>
+            <note>8.5</note>
+            <acteurs>
+                <acteur>Jean Reno</acteur>
+            </acteurs>
+        </film>
+
+        <film id="F5" genre="Comédie" enAffiche="true">
+            <titre>Intouchables</titre>
+            <realisateur>Olivier Nakache</realisateur>
+            <annee>2011</annee>
+            <duree>112</duree>
+            <langue>Français</langue>
+            <note>8.5</note>
+            <acteurs>
+                <acteur>François Cluzet</acteur>
+                <acteur>Omar Sy</acteur>
+            </acteurs>
+        </film>
+    </films>
+
+    <!-- ===================== SEANCES ===================== -->
+    <seances>
+        <seance id="SE1" filmRef="F1" salleRef="S3">
+            <date>2026-12-10</date>
+            <heure>18:00:00</heure>
+            <prix>15.000</prix>
+            <placesDisponibles>40</placesDisponibles>
+        </seance>
+        <seance id="SE2" filmRef="F2" salleRef="S1">
+            <date>2026-12-10</date>
+            <heure>20:30:00</heure>
+            <prix>8.000</prix>
+            <placesDisponibles>0</placesDisponibles>
+        </seance>
+        <seance id="SE3" filmRef="F3" salleRef="S3">
+            <date>2026-12-11</date>
+            <heure>21:00:00</heure>
+            <prix>15.000</prix>
+            <placesDisponibles>120</placesDisponibles>
+        </seance>
+        <seance id="SE4" filmRef="F5" salleRef="S2">
+            <date>2026-12-11</date>
+            <heure>16:00:00</heure>
+            <prix>10.000</prix>
+            <placesDisponibles>55</placesDisponibles>
+        </seance>
+        <seance id="SE5" filmRef="F1" salleRef="S2">
+            <date>2026-12-12</date>
+            <heure>14:00:00</heure>
+            <prix>12.000</prix>
+            <placesDisponibles>12</placesDisponibles>
+        </seance>
+    </seances>
+
+    <!-- ===================== CLIENTS ===================== -->
+    <clients>
+        <client id="C1" actif="true">
+            <nom>Ben Ali</nom>
+            <prenom>Sami</prenom>
+            <email>sami.benali@mail.tn</email>
+            <abonnement>Premium</abonnement>
+        </client>
+        <client id="C2" actif="false">
+            <nom>Trabelsi</nom>
+            <prenom>Ines</prenom>
+            <email>ines.trabelsi@mail.tn</email>
+            <abonnement>Aucun</abonnement>
+        </client>
+        <client id="C3" actif="true">
+            <nom>Gharbi</nom>
+            <prenom>Youssef</prenom>
+            <email>youssef.gharbi@mail.tn</email>
+            <abonnement>Etudiant</abonnement>
+        </client>
+    </clients>
+
+    <!-- ===================== RESERVATIONS ===================== -->
+    <reservations>
+        <reservation id="R1" clientRef="C1" seanceRef="SE1" nbPlaces="2"/>
+        <reservation id="R2" clientRef="C3" seanceRef="SE3" nbPlaces="1"/>
+        <reservation id="R3" clientRef="C1" seanceRef="SE4" nbPlaces="3"/>
+        <reservation id="R4" clientRef="C3" seanceRef="SE5" nbPlaces="2"/>
+    </reservations>
+</cinema>

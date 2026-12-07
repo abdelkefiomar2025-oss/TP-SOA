@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Document volontairement INVALIDE pour tester la validation :
+     - note = 12 (le schema impose 0..10)
+     - genre "Western" absent de l'enumeration GenreType -->
+<cinema nom="CinéSfax" ville="Sfax">
+    <salles>
+        <salle id="S1" capacite="180" type="Standard"/>
+    </salles>
+    <films>
+        <film id="F1" genre="Western" enAffiche="true">
+            <titre>Film test</titre>
+            <realisateur>Inconnu</realisateur>
+            <annee>2020</annee>
+            <duree>100</duree>
+            <langue>Français</langue>
+            <note>12</note>
+            <acteurs>
+                <acteur>Acteur test</acteur>
+            </acteurs>
+        </film>
+    </films>
+    <seances/>
+    <clients/>
+    <reservations/>
+</cinema>

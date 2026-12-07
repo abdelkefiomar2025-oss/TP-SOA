@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+    <!-- ================= TYPES SIMPLES ================= -->
+
+    <xs:simpleType name="GenreType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Action"/>
+            <xs:enumeration value="Animation"/>
+            <xs:enumeration value="Comédie"/>
+            <xs:enumeration value="Drame"/>
+            <xs:enumeration value="Horreur"/>
+            <xs:enumeration value="Science-fiction"/>
+            <xs:enumeration value="Thriller"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TypeSalle">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Standard"/>
+            <xs:enumeration value="3D"/>
+            <xs:enumeration value="IMAX"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AbonnementType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Aucun"/>
+            <xs:enumeration value="Etudiant"/>
+            <xs:enumeration value="Premium"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NoteType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="10"/>
+            <xs:fractionDigits value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="PrixType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:fractionDigits value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ================= TYPES COMPLEXES ================= -->
+
+    <xs:complexType name="SalleType">
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="capacite" type="xs:positiveInteger" use="required"/>
+        <xs:attribute name="type" type="TypeSalle" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="FilmType">
+        <xs:sequence>
+            <xs:element name="titre" type="xs:string"/>
+            <xs:element name="realisateur" type="xs:string"/>
+            <xs:element name="annee" type="xs:gYear"/>
+            <xs:element name="duree" type="xs:positiveInteger"/>
+            <xs:element name="langue" type="xs:string"/>
+            <xs:element name="note" type="NoteType"/>
+            <xs:element name="acteurs">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="acteur" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="genre" type="GenreType" use="required"/>
+        <xs:attribute name="enAffiche" type="xs:boolean" default="true"/>
+    </xs:complexType>
+
+    <xs:complexType name="SeanceType">
+        <xs:sequence>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="heure" type="xs:time"/>
+            <xs:element name="prix" type="PrixType"/>
+            <xs:element name="placesDisponibles" type="xs:nonNegativeInteger"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="filmRef" type="xs:IDREF" use="required"/>
+        <xs:attribute name="salleRef" type="xs:IDREF" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ClientType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="EmailType"/>
+            <xs:element name="abonnement" type="AbonnementType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="actif" type="xs:boolean" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ReservationType">
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="clientRef" type="xs:IDREF" use="required"/>
+        <xs:attribute name="seanceRef" type="xs:IDREF" use="required"/>
+        <xs:attribute name="nbPlaces" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+
+    <!-- ================= ELEMENT RACINE ================= -->
+
+    <xs:element name="cinema">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="salles">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="salle" type="SalleType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="films">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="film" type="FilmType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="seances">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="seance" type="SeanceType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="clients">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="client" type="ClientType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="reservations">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="reservation" type="ReservationType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="nom" type="xs:string" use="required"/>
+            <xs:attribute name="ville" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
